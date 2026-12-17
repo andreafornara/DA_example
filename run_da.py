@@ -7,7 +7,7 @@ n_turns = 1_000_000
 context = xo.ContextCupy(device=0)  # on CPU: xo.ContextCpu(omp_num_threads='auto')
 
 # Load line
-line = xt.load('hllhc_v19_7TeV_round15cm_xing250_FQ_beambeam.json')['b1']  # or 'b2'
+line = xt.load('hllhc_v19_7TeV_round15cm_xing250_FQ_arcs_beambeam.json')['b1']  # or 'b2'
 
 # Create particles: polar grid in normalised amplitude [sigma] and angle [deg]
 r, angle = np.meshgrid(np.arange(3, 10, 0.03125), np.arange(0, 90.5, 0.5), indexing='ij')

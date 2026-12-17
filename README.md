@@ -2,7 +2,7 @@
 
 Minimal dynamic aperture (DA) simulation for the HL-LHC with [Xsuite](https://xsuite.readthedocs.io): load the line, create the particles, track, save.
 
-- `hllhc_v19_7TeV_round15cm_xing250_FQ_beambeam.json`: the machine, ready to track
+- `hllhc_v19_7TeV_round15cm_xing250_FQ_arcs_beambeam.json`: the machine, ready to track
 - `run_da.py`: the simulation
 
 ## Run
@@ -15,7 +15,7 @@ python run_da.py
 
 The script tracks Beam 1 for 10^6 turns on one GPU, with 40544 particles: amplitudes from 3 to 10 sigma in steps of 0.03125, angles from 0 to 90 deg in steps of 0.5, delta = 2.28e-4.
 
-On an NVIDIA TITAN V this takes about 40 h. The first GPU run also compiles the code, which takes about 15 min and 19 GB of RAM. `da.csv` is written only at the end.
+On an NVIDIA TITAN V this takes more than 40 h. The first GPU run also compiles the code, which takes about 15 min and 19 GB of RAM. `da.csv` is written only at the end.
 
 For a quick test, reduce `n_turns` and the grid. To run on a CPU, change `context` as shown in the script.
 
@@ -46,9 +46,11 @@ An `xtrack` environment with both beams, `b1` and `b2`. Tune, chromaticity, cros
 | RF voltage | 16 MV |
 
 **Field errors**
-- Measured multipoles of the triplet, D1 and D2 in IR1 and IR5, from b3/a3 to b15/a15. b1, a1, b2 and a2 are not included.
-- No field errors in the arcs or in the other magnets.
-- The nonlinear correctors of IR1 and IR5 compensate the errors of the triplet and D1, not those of D2.
+- Multipoles from b3/a3 to b15/a15. b1, a1, b2 and a2 are switched off everywhere.
+- Triplet, D1 and D2 in IR1 and IR5: measured errors. The nonlinear correctors of IR1 and IR5 compensate the triplet and D1, not D2.
+- Arcs: one seed (number 6) of the WISE tables, on the main dipoles and quadrupoles and on the other magnets in the tables.
+- The spool pieces MCS and MCD correct the b3 and b5 of the main dipoles, arc by arc. In arc 78 they reach their maximum strength, so about 8% of the b3 and 25% of the b5 are left there. b4 is not corrected: the MCO are off.
+- `env['on_error_arc_k2'] = 0` switches off the arc b3 (`k2s` for a3, `k3` for b4, and so on), where `env = xt.load(...)`. The correctors do not follow: they stay at the values matched with all errors on.
 
 **Beam-beam** (weak-strong)
 - 1.144e11 protons per bunch, normalised emittance 2.5 um, bunch length 7.61 cm.
