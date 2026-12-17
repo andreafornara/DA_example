@@ -15,7 +15,7 @@ python run_da.py
 
 The script tracks Beam 1 for 10^6 turns on one GPU, with 40544 particles: amplitudes from 3 to 10 sigma in steps of 0.03125, angles from 0 to 90 deg in steps of 0.5, delta = 2.28e-4.
 
-On an NVIDIA TITAN V this takes more than 40 h. The first GPU run also compiles the code, which takes about 15 min and 19 GB of RAM. `da.csv` is written only at the end.
+On an NVIDIA TITAN V this takes about 100 h (extrapolated from a short run). The first GPU run also compiles the code, which takes about 15 min and 19 GB of RAM. `da.csv` is written only at the end.
 
 For a quick test, reduce `n_turns` and the grid. To run on a CPU, change `context` as shown in the script.
 
