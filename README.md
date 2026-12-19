@@ -4,6 +4,7 @@ Minimal dynamic aperture (DA) simulation for the HL-LHC with [Xsuite](https://xs
 
 - `hllhc_v19_7TeV_round15cm_xing250_FQ_arcs_beambeam.json`: the machine, ready to track
 - `run_da.py`: the simulation
+- `results/`: the result of `run_da.py`, a DA map over 10^6 turns
 
 ## Run
 
@@ -27,6 +28,28 @@ df = pd.read_csv('da.csv')
 da = df[df.lost].groupby('angle').r.min()
 print(da.min(), da.mean())
 ```
+
+## Results
+
+`results/` holds the output of this simulation: the JSON of this repository, B1, the same grid, 10^6 turns.
+
+- `da.csv`: one row per particle, same format as the output of `run_da.py`
+- `da_per_angle.csv`: DA of each angle after 10^4, 10^5 and 10^6 turns (empty if no particle up to 10 sigma was lost)
+- `da_vs_turns.csv`: minimum and mean DA over the angles as a function of the number of turns
+- `dense_da_map_1000000turns.png`: turn of loss of each initial condition, with the DA border; drawn by `python plot_map.py da.csv`
+
+After 10^6 turns, 16590 of the 40544 particles are lost. The DA is 5.19 sigma at minimum (at 39.5 deg) and 6.35 sigma on average over the angles.
+
+![DA map](results/dense_da_map_1000000turns.png)
+
+The grid was split in 4 parts (particle index modulo 4), each tracked on one GPU on the CERN HTCondor batch service (Xsuite versions above, CuPy 13.6.0):
+
+| Part | GPU | Time per turn | Total time |
+|---|---|---|---|
+| 0 | NVIDIA Tesla V100S-PCIE-32GB | 0.085 s | 23.6 h |
+| 1 | NVIDIA Tesla V100S-PCIE-32GB | 0.087 s | 24.2 h |
+| 2 | NVIDIA Tesla V100-PCIE-32GB | 0.097 s | 26.9 h |
+| 3 | NVIDIA Tesla V100-PCIE-32GB | 0.096 s | 26.7 h |
 
 ## What is in the JSON
 
