@@ -35,10 +35,10 @@ print(da.min(), da.mean())
 
 - `da.csv`: one row per particle, same format as the output of `run_da.py`
 - `da_per_angle.csv`: DA of each angle after 10^4, 10^5 and 10^6 turns (empty if no particle up to 10 sigma was lost)
-- `da_vs_turns.csv`: minimum and mean DA over the angles as a function of the number of turns
-- `dense_da_map_1000000turns.png`: turn of loss of each initial condition, with the DA border; drawn by `python plot_map.py da.csv`
+- `da_vs_turns.csv`: minimum and mean DA over the angles, and minimum over the 5 angles, as a function of the number of turns
+- `dense_da_map_1000000turns.png`: turn of loss of each initial condition, with the DA border and the 5 angles of the usual DA scans (15, 30, 45, 60, 75 deg); drawn by `python plot_map.py da.csv`
 
-After 10^6 turns, 16590 of the 40544 particles are lost. The DA is 5.19 sigma at minimum (at 39.5 deg) and 6.35 sigma on average over the angles.
+After 10^6 turns, 16590 of the 40544 particles are lost. The DA is 5.19 sigma at minimum (at 39.5 deg) and 6.35 sigma on average over the angles. Over the 5 angles alone the minimum is 5.72 sigma (at 45 deg).
 
 ![DA map](results/dense_da_map_1000000turns.png)
 
